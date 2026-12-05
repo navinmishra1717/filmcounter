@@ -3,7 +3,7 @@ import { handleError, ok, readJson, requireAdmin } from "@/lib/api";
 import { createMovie, listMovies } from "@/services/movie.service";
 import { parseCreateMovie, parseMovieFilters } from "@/services/movie.validation";
 
-// GET /api/movies?status=now_showing|coming_soon&genre=Drama&q=moon
+// GET /api/v1/movies?status=now_showing|coming_soon&genre=Drama&q=moon
 export async function GET(request: NextRequest) {
   try {
     const filters = parseMovieFilters(request.nextUrl.searchParams);
@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST /api/movies (admin)
+// POST /api/v1/movies (admin)
 export async function POST(request: NextRequest) {
   const denied = requireAdmin(request);
   if (denied) return denied;
