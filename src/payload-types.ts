@@ -70,6 +70,7 @@ export interface Config {
     users: User;
     media: Media;
     movies: Movie;
+    theaters: Theater;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -80,6 +81,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     movies: MoviesSelect<false> | MoviesSelect<true>;
+    theaters: TheatersSelect<false> | TheatersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -178,6 +180,18 @@ export interface Movie {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "theaters".
+ */
+export interface Theater {
+  id: number;
+  name?: string | null;
+  location?: string | null;
+  capacity?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -211,6 +225,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'movies';
         value: number | Movie;
+      } | null)
+    | ({
+        relationTo: 'theaters';
+        value: number | Theater;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -303,6 +321,17 @@ export interface MoviesSelect<T extends boolean = true> {
   title?: T;
   releaseYear?: T;
   genre?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "theaters_select".
+ */
+export interface TheatersSelect<T extends boolean = true> {
+  name?: T;
+  location?: T;
+  capacity?: T;
   updatedAt?: T;
   createdAt?: T;
 }
