@@ -3,7 +3,7 @@ import { handleError, ok, readJson, requireAdmin } from "@/lib/api";
 import { createTheater, listTheaters } from "@/services/theater.service";
 import { parseCreateTheater, parseTheaterFilters } from "@/services/theater.validation";
 
-// GET /api/theaters?q=brooklyn
+// GET /api/v1/theaters?q=brooklyn
 export async function GET(request: NextRequest) {
   try {
     const filters = parseTheaterFilters(request.nextUrl.searchParams);
@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST /api/theaters (admin)
+// POST /api/v1/theaters (admin)
 export async function POST(request: NextRequest) {
   const denied = requireAdmin(request);
   if (denied) return denied;
