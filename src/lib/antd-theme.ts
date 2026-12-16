@@ -1,7 +1,7 @@
 import type { ThemeConfig } from "antd";
 
 // Modernist tokens for the antd components wrapped in components/ui.
-// Keep in sync with the @theme block in app/globals.css.
+// Keep in sync with the @theme block in app/(frontend)/globals.css.
 const SURFACE = "#eae9e9";
 const DIVIDER = "rgba(32, 30, 29, 0.4)";
 

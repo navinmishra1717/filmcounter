@@ -13,12 +13,12 @@ The UI is styled with **Tailwind CSS v4**. A few interactive components (Button,
 
 ### Where things live
 
-| What                                              | Where                                                                      |
-| ------------------------------------------------- | -------------------------------------------------------------------------- |
-| Design tokens (colors, font, shadows, animations) | `@theme` block in [`src/app/globals.css`](src/app/globals.css)             |
-| antd token overrides                              | [`src/lib/antd-theme.ts`](src/lib/antd-theme.ts)                           |
-| Reusable UI primitives                            | [`src/components/ui/`](src/components/ui/) (import from `@/components/ui`) |
-| Class-name helper                                 | `cn()` in [`src/lib/cn.ts`](src/lib/cn.ts)                                 |
+| What                                              | Where                                                                                  |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Design tokens (colors, font, shadows, animations) | `@theme` block in [`src/app/(frontend)/globals.css`](<src/app/(frontend)/globals.css>) |
+| antd token overrides                              | [`src/lib/antd-theme.ts`](src/lib/antd-theme.ts)                                       |
+| Reusable UI primitives                            | [`src/components/ui/`](src/components/ui/) (import from `@/components/ui`)             |
+| Class-name helper                                 | `cn()` in [`src/lib/cn.ts`](src/lib/cn.ts)                                             |
 
 ### Conventions
 
