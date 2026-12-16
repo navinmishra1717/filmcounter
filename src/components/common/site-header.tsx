@@ -10,23 +10,29 @@ import { Button, Input, LinkButton } from "@/components/ui";
 import { ROUTES } from "@/lib/routes";
 
 const MOVIE_TABS = [
-  { tab: "now", href: ROUTES.home, label: "Now Showing" },
-  { tab: "soon", href: ROUTES.comingSoon, label: "Coming Soon" },
+  { tab: "now", label: "Now Showing" },
+  { tab: "soon", label: "Coming Soon" },
 ] as const;
+
+// Both paths render the movie listing page.
+const LISTING_PATHS: string[] = [ROUTES.home, ROUTES.movies];
 
 // "Movies" link with an underline that grows in on hover, and a hover popover listing the movie tabs.
 function MoviesMenu() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
-  const currentTab = pathname === ROUTES.home ? (searchParams.get("tab") === "soon" ? "soon" : "now") : null;
+  const onListing = LISTING_PATHS.includes(pathname);
+  const currentTab = onListing ? (searchParams.get("tab") === "soon" ? "soon" : "now") : null;
+  // Stay on /movies when already there; otherwise go to the home page.
+  const listingPath = onListing ? pathname : ROUTES.home;
 
   const menu = (
     <nav aria-label="Movies" className="flex w-64 flex-col py-1.5">
       {MOVIE_TABS.map((item) => (
         <Link
           key={item.tab}
-          href={item.href}
+          href={item.tab === "soon" ? `${listingPath}?tab=soon` : listingPath}
           scroll={false}
           onClick={() => setOpen(false)}
           aria-current={item.tab === currentTab ? "page" : undefined}
@@ -60,7 +66,7 @@ function MoviesMenu() {
       classNames={{ container: "rounded-none border border-t-2 border-divider border-t-accent bg-paper p-0 shadow-lg" }}
     >
       <Link
-        href={ROUTES.home}
+        href={ROUTES.movies}
         data-open={open}
         className="relative py-1 text-[14px] text-paper/85 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 after:ease-out hover:text-paper hover:after:scale-x-100 data-[open=true]:text-paper data-[open=true]:after:scale-x-100 sm:text-[16px]"
       >
@@ -73,8 +79,11 @@ function MoviesMenu() {
 // Shows only the search icon until hovered (or focused via keyboard), then reveals the input.
 function HeaderSearch() {
   const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const inputId = useId();
+  // Search results show on the listing page: stay on /movies if already there.
+  const listingPath = LISTING_PATHS.includes(pathname) ? pathname : ROUTES.home;
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -86,7 +95,7 @@ function HeaderSearch() {
     if (q) params.set("q", q);
     else params.delete("q");
     const qs = params.toString();
-    router.push(qs ? `${ROUTES.home}?${qs}` : ROUTES.home, { scroll: false });
+    router.push(qs ? `${listingPath}?${qs}` : listingPath, { scroll: false });
   }
 
   // Searches when there's something to apply; otherwise opens and focuses the input

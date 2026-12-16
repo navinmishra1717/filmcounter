@@ -1,18 +1,29 @@
-import React from "react";
-import "./styles.css";
+import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
+import { ConfigProvider } from "antd";
+import { antdTheme } from "@/lib/antd-theme";
+import "./globals.css";
 
-export const metadata = {
-  description: "A blank template using Payload in a Next.js app.",
-  title: "Payload Blank Template",
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["400", "600", "800"],
+  variable: "--font-archivo",
+});
+
+export const metadata: Metadata = {
+  title: "FilmCounter",
+  description: "Book movie tickets at FilmCounter.",
 };
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props;
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>
-        <main>{children}</main>
+    <html lang="en" className={archivo.variable}>
+      <body className="font-sans">
+        {/* `layer` puts antd's styles in @layer antd so Tailwind utilities can override them. */}
+        <AntdRegistry layer>
+          <ConfigProvider theme={antdTheme}>{children}</ConfigProvider>
+        </AntdRegistry>
       </body>
     </html>
   );

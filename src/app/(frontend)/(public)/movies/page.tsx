@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
+import { MoviesPage, type MoviesSearchParams } from "@/components/home/movies-page";
+import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = { title: "Movies — FilmCounter" };
 
-export default function MoviesPage() {
-  return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8">
-      <h1 className="text-2xl font-semibold">Movies</h1>
-    </main>
-  );
+export default function MoviesRoute({ searchParams }: { searchParams: MoviesSearchParams }) {
+  return <MoviesPage basePath={ROUTES.movies} searchParams={searchParams} />;
 }
