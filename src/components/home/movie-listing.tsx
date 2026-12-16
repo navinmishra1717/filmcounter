@@ -13,7 +13,7 @@ const tabLink = "font-bold text-neutral-600 underline underline-offset-[3px] ari
 export function MovieListing({ tab, movies }: Props) {
   return (
     <section className="bg-paper px-7 pt-[26px] pb-[30px]">
-      <nav className="mb-5 flex gap-7 border-b-2 border-divider pb-3.5" aria-label="Movie listings">
+      <nav className="mb-5 flex gap-7 border-b-2 border-divider pb-3.5" aria-label={tab === "now" ? "Now Showing" : "Coming Soon"}>
         <Link href={ROUTES.home} scroll={false} className={tabLink} aria-current={tab === "now" ? "page" : undefined}>
           Now Showing
         </Link>

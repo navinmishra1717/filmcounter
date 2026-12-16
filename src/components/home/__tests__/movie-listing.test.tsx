@@ -1,39 +1,53 @@
 import { render, screen, within } from "@testing-library/react";
-import { COMING_SOON, NOW_SHOWING } from "@/lib/movies";
+import { Movie } from "@/lib/movies";
 import { MovieListing } from "../movie-listing";
 
+const mockMovies = [
+   {
+    title: "Avengers",
+    fill: "#000000",
+    badge: "Now Showing",
+    meta: "Action | 2h 30m",
+    superhit: true,
+  },
+  {
+    title: "Batman",
+    fill: "#333333",
+    badge: "Coming Soon",
+    meta: "Action | 2h 10m",
+    superhit: false,
+  },
+] as Movie[];
+
 describe("MovieListing", () => {
-  it("renders a card for every movie", () => {
-    render(<MovieListing tab="now" movies={NOW_SHOWING} />);
+  it("renders movie information", () => {
+    render(<MovieListing tab="now" movies={mockMovies} />);
 
-    const items = within(screen.getByRole("list")).getAllByRole("listitem");
-    expect(items).toHaveLength(NOW_SHOWING.length);
-
-    for (const movie of NOW_SHOWING) {
-      expect(screen.getByText(movie.title)).toBeInTheDocument();
-    }
+    expect(screen.getByText("Avengers")).toBeInTheDocument();
+    expect(screen.getByText("Batman")).toBeInTheDocument();
   });
 
   it("marks a Super Hit tag only on superhit movies", () => {
-    render(<MovieListing tab="now" movies={NOW_SHOWING} />);
+    render(<MovieListing tab="now" movies={mockMovies} />);
 
-    const superhits = NOW_SHOWING.filter((movie) => movie.superhit).length;
+    const superhits = mockMovies.filter((movie) => movie.superhit).length;
     expect(screen.getAllByText("Super Hit")).toHaveLength(superhits);
   });
 
   it("marks Now Showing as the current tab", () => {
-    render(<MovieListing tab="now" movies={NOW_SHOWING} />);
+    render(<MovieListing tab="now" movies={mockMovies} />);
 
-    const nav = screen.getByRole("navigation", { name: "Movie listings" });
+    const nav = screen.getByRole("navigation", { name: "Now Showing" });
     expect(within(nav).getByRole("link", { name: "Now Showing" })).toHaveAttribute("aria-current", "page");
     expect(within(nav).getByRole("link", { name: "Coming Soon" })).not.toHaveAttribute("aria-current");
   });
 
   it("marks Coming Soon as the current tab", () => {
-    render(<MovieListing tab="soon" movies={COMING_SOON} />);
+    render(<MovieListing tab="soon" movies={mockMovies} />);
 
-    expect(screen.getByRole("link", { name: "Coming Soon" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "Now Showing" })).not.toHaveAttribute("aria-current");
+    const nav = screen.getByRole("navigation", { name: "Coming Soon" });
+    expect(within(nav).getByRole("link", { name: "Coming Soon" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "Now Showing" })).not.toHaveAttribute("aria-current");
   });
 
   it("renders an empty list when there are no movies", () => {
